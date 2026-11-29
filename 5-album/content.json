@@ -519,6 +519,66 @@
    "name": "Svadby",
    "photos": [
     {
+     "id": "svadby-8119",
+     "title": "Kytica",
+     "place": "",
+     "alt": "Ruka drží svadobnú kyticu z ružových kvetov proti modrej oblohe s oblakmi.",
+     "w": 1600,
+     "h": 2400,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#f8f8f8",
+     "file": "svadby-8119"
+    },
+    {
+     "id": "svadby-8061",
+     "title": "Čelo na čelo",
+     "place": "",
+     "alt": "Čiernobiela fotografia: nevesta so závojom a kyticou a ženích stoja tvárou k sebe a dotýkajú sa čelami.",
+     "w": 1600,
+     "h": 2400,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#e8e8e8",
+     "file": "svadby-8061"
+    },
+    {
+     "id": "svadby-8206",
+     "title": "Kytica a stuha",
+     "place": "",
+     "alt": "Kytica ruží a biele stuhy na kapote auta, za nimi sa v rozmazanom pozadí bozkáva pár.",
+     "w": 1600,
+     "h": 1067,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#f8f8f8",
+     "file": "svadby-8206"
+    },
+    {
+     "id": "svadby-7829",
+     "title": "Pri aute",
+     "place": "",
+     "alt": "Ženích v modrom obleku sa opiera o otvorené dvierka auta ozdobeného bielou stuhou.",
+     "w": 1600,
+     "h": 1067,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#f8f8f8",
+     "file": "svadby-7829"
+    },
+    {
      "id": "svadby-7887",
      "title": "Objatie",
      "place": "",
@@ -549,19 +609,49 @@
      "file": "svadby-9413"
     },
     {
-     "id": "svadby-8061",
-     "title": "Čelo na čelo",
+     "id": "svadby-7876",
+     "title": "Bozk v záhrade",
      "place": "",
-     "alt": "Čiernobiela fotografia: nevesta so závojom a kyticou a ženích stoja tvárou k sebe a dotýkajú sa čelami.",
+     "alt": "Nevesta v bielych šatách s kyticou a ženích v modrom obleku sa bozkávajú v záhrade medzi trávami.",
      "w": 1600,
-     "h": 2400,
+     "h": 900,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#f8f8f8",
+     "file": "svadby-7876"
+    },
+    {
+     "id": "svadby-7936",
+     "title": "Ruka v ruke",
+     "place": "",
+     "alt": "Nevesta a ženích v modrom obleku kráčajú ruka v ruke pod oblačnou oblohou.",
+     "w": 1600,
+     "h": 1067,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#f8f8f8",
+     "file": "svadby-7936"
+    },
+    {
+     "id": "svadby-0198",
+     "title": "Novomanželia",
+     "place": "",
+     "alt": "Nevesta v bielych šatách a ženích v modrej veste stoja na parkete v sále, pred nimi stojí muž chrbtom.",
+     "w": 1600,
+     "h": 1067,
      "widths": [
       480,
       960,
       1600
      ],
      "color": "#e8e8e8",
-     "file": "svadby-8061"
+     "file": "svadby-0198"
     },
     {
      "id": "svadby-8005",
@@ -579,21 +669,6 @@
      "file": "svadby-8005"
     },
     {
-     "id": "svadby-8119",
-     "title": "Kytica",
-     "place": "",
-     "alt": "Ruka drží svadobnú kyticu z ružových kvetov proti modrej oblohe s oblakmi.",
-     "w": 1600,
-     "h": 2400,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#f8f8f8",
-     "file": "svadby-8119"
-    },
-    {
      "id": "svadby-0143",
      "title": "Za svadobným stolom",
      "place": "",
@@ -607,21 +682,6 @@
      ],
      "color": "#f8f8e8",
      "file": "svadby-0143"
-    },
-    {
-     "id": "svadby-0198",
-     "title": "Novomanželia",
-     "place": "",
-     "alt": "Nevesta v bielych šatách a ženích v modrej veste stoja na parkete v sále, pred nimi stojí muž chrbtom.",
-     "w": 1600,
-     "h": 1067,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#e8e8e8",
-     "file": "svadby-0198"
     },
     {
      "id": "svadby-0223",
@@ -654,10 +714,25 @@
      "file": "svadby-7815"
     },
     {
-     "id": "svadby-7829",
-     "title": "Pri aute",
+     "id": "svadby-9238",
+     "title": "Prípitok",
      "place": "",
-     "alt": "Ženích v modrom obleku sa opiera o otvorené dvierka auta ozdobeného bielou stuhou.",
+     "alt": "Hostia stoja za svadobným stolom a dvíhajú poháre, v pozadí svetelná opona.",
+     "w": 1600,
+     "h": 1067,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#e8c8c8",
+     "file": "svadby-9238"
+    },
+    {
+     "id": "svadby-8991",
+     "title": "Kamaráti",
+     "place": "",
+     "alt": "Skupina mužov v oblekoch drží vo vzduchu ležiaceho kamaráta, v pozadí ihrisko a stromy.",
      "w": 1600,
      "h": 1067,
      "widths": [
@@ -666,37 +741,7 @@
       1600
      ],
      "color": "#f8f8f8",
-     "file": "svadby-7829"
-    },
-    {
-     "id": "svadby-7876",
-     "title": "Bozk v záhrade",
-     "place": "",
-     "alt": "Nevesta v bielych šatách s kyticou a ženích v modrom obleku sa bozkávajú v záhrade medzi trávami.",
-     "w": 1600,
-     "h": 900,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#f8f8f8",
-     "file": "svadby-7876"
-    },
-    {
-     "id": "svadby-7936",
-     "title": "Ruka v ruke",
-     "place": "",
-     "alt": "Nevesta a ženích v modrom obleku kráčajú ruka v ruke pod oblačnou oblohou.",
-     "w": 1600,
-     "h": 1067,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#f8f8f8",
-     "file": "svadby-7936"
+     "file": "svadby-8991"
     },
     {
      "id": "svadby-8079",
@@ -742,21 +787,6 @@
      ],
      "color": "#f8f8f8",
      "file": "svadby-8204"
-    },
-    {
-     "id": "svadby-8206",
-     "title": "Kytica a stuha",
-     "place": "",
-     "alt": "Kytica ruží a biele stuhy na kapote auta, za nimi sa v rozmazanom pozadí bozkáva pár.",
-     "w": 1600,
-     "h": 1067,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#f8f8f8",
-     "file": "svadby-8206"
     },
     {
      "id": "svadby-8220",
@@ -849,21 +879,6 @@
      "file": "svadby-8932"
     },
     {
-     "id": "svadby-8991",
-     "title": "Kamaráti",
-     "place": "",
-     "alt": "Skupina mužov v oblekoch drží vo vzduchu ležiaceho kamaráta, v pozadí ihrisko a stromy.",
-     "w": 1600,
-     "h": 1067,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#f8f8f8",
-     "file": "svadby-8991"
-    },
-    {
      "id": "svadby-9143",
      "title": "Prípitok",
      "place": "",
@@ -892,21 +907,6 @@
      ],
      "color": "#d8b8b8",
      "file": "svadby-9214"
-    },
-    {
-     "id": "svadby-9238",
-     "title": "Prípitok",
-     "place": "",
-     "alt": "Hostia stoja za svadobným stolom a dvíhajú poháre, v pozadí svetelná opona.",
-     "w": 1600,
-     "h": 1067,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#e8c8c8",
-     "file": "svadby-9238"
     },
     {
      "id": "svadby-9329",

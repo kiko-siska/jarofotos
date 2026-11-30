@@ -1207,49 +1207,19 @@
    "name": "Hobby",
    "photos": [
     {
-     "id": "hobby-dsc0848",
-     "title": "Pražský hrad",
-     "place": "Praha",
-     "alt": "Pohľad cez rieku na Pražský hrad na kopci, po vode pláva výletná loď.",
+     "id": "hobby-dsc5013",
+     "title": "Súľovské skaly",
+     "place": "Súľovské skaly",
+     "alt": "Skalný útvar v teplom svetle, v popredí spadnutý strom a borovice.",
      "w": 1600,
-     "h": 1060,
+     "h": 1067,
      "widths": [
       480,
       960,
       1600
      ],
-     "color": "#d8c8b8",
-     "file": "hobby-DSC0848"
-    },
-    {
-     "id": "hobby-polnoc1352",
-     "title": "Pri západe slnka",
-     "place": "",
-     "alt": "Muž v tmavej bunde stojí s rukami vo vreckách na lúke, za ním žiari oranžové a fialové večerné nebo.",
-     "w": 1600,
-     "h": 900,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#181818",
-     "file": "hobby-polnoc1352"
-    },
-    {
-     "id": "hobby-dsc1607",
-     "title": "Búrka",
-     "place": "",
-     "alt": "Fialová búrková obloha s bleskom nad nočnou krajinou a svetlami obce v diaľke.",
-     "w": 1600,
-     "h": 800,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#181818",
-     "file": "hobby-DSC1607"
+     "color": "#d8d8d8",
+     "file": "hobby-DSC5013"
     },
     {
      "id": "hobby-dsc6670",
@@ -1282,10 +1252,40 @@
      "file": "hobby-DSC3304"
     },
     {
-     "id": "hobby-dsc0869",
-     "title": "Katedrála svätého Víta",
+     "id": "hobby-dsc1778",
+     "title": "Večerná ulička",
+     "place": "",
+     "alt": "Úzka ulica osvetlená oranžovými lampami po zotmení, v diaľke veža a dve postavy.",
+     "w": 1600,
+     "h": 2400,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#381818",
+     "file": "hobby-DSC1778"
+    },
+    {
+     "id": "hobby-dsc3963",
+     "title": "Poľná cesta",
+     "place": "",
+     "alt": "Trávnatá cesta vedie medzi stromami k poliam, v pozadí obloha s oblakmi.",
+     "w": 1600,
+     "h": 2416,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#282818",
+     "file": "hobby-DSC3963"
+    },
+    {
+     "id": "hobby-dsc0848",
+     "title": "Pražský hrad",
      "place": "Praha",
-     "alt": "Veže gotickej katedrály nad červenými strechami domov, v popredí lístie.",
+     "alt": "Pohľad cez rieku na Pražský hrad na kopci, po vode pláva výletná loď.",
      "w": 1600,
      "h": 1060,
      "widths": [
@@ -1293,8 +1293,8 @@
       960,
       1600
      ],
-     "color": "#f8e8e8",
-     "file": "hobby-DSC0869"
+     "color": "#d8c8b8",
+     "file": "hobby-DSC0848"
     },
     {
      "id": "hobby-dsc0994",
@@ -1327,19 +1327,64 @@
      "file": "hobby-DSC1613"
     },
     {
-     "id": "hobby-dsc1778",
-     "title": "Večerná ulička",
-     "place": "",
-     "alt": "Úzka ulica osvetlená oranžovými lampami po zotmení, v diaľke veža a dve postavy.",
+     "id": "hobby-dsc0869",
+     "title": "Katedrála svätého Víta",
+     "place": "Praha",
+     "alt": "Veže gotickej katedrály nad červenými strechami domov, v popredí lístie.",
      "w": 1600,
-     "h": 2400,
+     "h": 1060,
      "widths": [
       480,
       960,
       1600
      ],
-     "color": "#381818",
-     "file": "hobby-DSC1778"
+     "color": "#f8e8e8",
+     "file": "hobby-DSC0869"
+    },
+    {
+     "id": "hobby-praha1",
+     "title": "Električka",
+     "place": "Praha",
+     "alt": "Červeno-žltá električka a auto na ulici so stromami v zlatom svetle.",
+     "w": 1600,
+     "h": 2416,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#e8b888",
+     "file": "hobby-praha1"
+    },
+    {
+     "id": "hobby-dsc1607",
+     "title": "Búrka",
+     "place": "",
+     "alt": "Fialová búrková obloha s bleskom nad nočnou krajinou a svetlami obce v diaľke.",
+     "w": 1600,
+     "h": 800,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#181818",
+     "file": "hobby-DSC1607"
+    },
+    {
+     "id": "hobby-bratislava19",
+     "title": "Most SNP",
+     "place": "Bratislava",
+     "alt": "Most so šikmým pylónom a vyhliadkovou vežou nad cestou plnou áut v zlatom svetle.",
+     "w": 1600,
+     "h": 2416,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#c8a888",
+     "file": "hobby-bratislava19"
     },
     {
      "id": "hobby-dsc2728",
@@ -1387,49 +1432,19 @@
      "file": "hobby-DSC2873"
     },
     {
-     "id": "hobby-dsc3963",
-     "title": "Poľná cesta",
+     "id": "hobby-polnoc1352",
+     "title": "Pri západe slnka",
      "place": "",
-     "alt": "Trávnatá cesta vedie medzi stromami k poliam, v pozadí obloha s oblakmi.",
+     "alt": "Muž v tmavej bunde stojí s rukami vo vreckách na lúke, za ním žiari oranžové a fialové večerné nebo.",
      "w": 1600,
-     "h": 2416,
+     "h": 900,
      "widths": [
       480,
       960,
       1600
      ],
-     "color": "#282818",
-     "file": "hobby-DSC3963"
-    },
-    {
-     "id": "hobby-dsc5013",
-     "title": "Súľovské skaly",
-     "place": "Súľovské skaly",
-     "alt": "Skalný útvar v teplom svetle, v popredí spadnutý strom a borovice.",
-     "w": 1600,
-     "h": 1067,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#d8d8d8",
-     "file": "hobby-DSC5013"
-    },
-    {
-     "id": "hobby-bratislava19",
-     "title": "Most SNP",
-     "place": "Bratislava",
-     "alt": "Most so šikmým pylónom a vyhliadkovou vežou nad cestou plnou áut v zlatom svetle.",
-     "w": 1600,
-     "h": 2416,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#c8a888",
-     "file": "hobby-bratislava19"
+     "color": "#181818",
+     "file": "hobby-polnoc1352"
     },
     {
      "id": "hobby-polnoc1211",
@@ -1475,21 +1490,6 @@
      ],
      "color": "#181818",
      "file": "hobby-polnoc1381"
-    },
-    {
-     "id": "hobby-praha1",
-     "title": "Električka",
-     "place": "Praha",
-     "alt": "Červeno-žltá električka a auto na ulici so stromami v zlatom svetle.",
-     "w": 1600,
-     "h": 2416,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#e8b888",
-     "file": "hobby-praha1"
     }
    ]
   }

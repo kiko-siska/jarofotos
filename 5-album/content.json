@@ -976,6 +976,81 @@
      "file": "festivaly-DSC8014"
     },
     {
+     "id": "festivaly-dsc7617",
+     "title": "Pred davom",
+     "place": "",
+     "alt": "Tri postavy v čiernom stoja na pódiu pred početným davom na námestí, v pozadí stromy a domy.",
+     "w": 1600,
+     "h": 1060,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#f8f8f8",
+     "file": "festivaly-DSC7617"
+    },
+    {
+     "id": "festivaly-dsc8060",
+     "title": "Dav",
+     "place": "",
+     "alt": "Ľudia v dave dvíhajú ruky pred pódiom osvetleným fialovým a ružovým svetlom.",
+     "w": 1600,
+     "h": 1060,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#281818",
+     "file": "festivaly-DSC8060"
+    },
+    {
+     "id": "festivaly-dsc7960",
+     "title": "Dav pred pódiom",
+     "place": "Festival Lumen",
+     "alt": "Dav s mobilmi nad hlavami stojí pred osvetleným pódiom s nápisom festivalu.",
+     "w": 1600,
+     "h": 1060,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#181818",
+     "file": "festivaly-DSC7960"
+    },
+    {
+     "id": "festivaly-vp4635",
+     "title": "Klávesy",
+     "place": "",
+     "alt": "Klávesista stojí za klávesami medzi modrými a oranžovými svetelnými lúčmi.",
+     "w": 1600,
+     "h": 1067,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#482828",
+     "file": "festivaly-vp4635"
+    },
+    {
+     "id": "festivaly-dsc8160",
+     "title": "Večerný koncert",
+     "place": "Festival Lumen",
+     "alt": "Pohľad na zaplnený dav pred osvetleným pódiom počas večerného koncertu.",
+     "w": 1600,
+     "h": 1060,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#181818",
+     "file": "festivaly-DSC8160"
+    },
+    {
      "id": "festivaly-vp3788",
      "title": "Huslista",
      "place": "",
@@ -989,6 +1064,21 @@
      ],
      "color": "#d8d8d8",
      "file": "festivaly-vp3788"
+    },
+    {
+     "id": "festivaly-dsc8456",
+     "title": "Gitarista na námestí",
+     "place": "",
+     "alt": "Gitarista v tmavom tričku hrá na pódiu pred davom na námestí.",
+     "w": 1600,
+     "h": 1065,
+     "widths": [
+      480,
+      960,
+      1600
+     ],
+     "color": "#d8b8a8",
+     "file": "festivaly-DSC8456"
     },
     {
      "id": "festivaly-dsc7042",
@@ -1021,94 +1111,19 @@
      "file": "festivaly-vp4667"
     },
     {
-     "id": "festivaly-dsc8160",
-     "title": "Večerný koncert",
-     "place": "Festival Lumen",
-     "alt": "Pohľad na zaplnený dav pred osvetleným pódiom počas večerného koncertu.",
-     "w": 1600,
-     "h": 1060,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#181818",
-     "file": "festivaly-DSC8160"
-    },
-    {
-     "id": "festivaly-dsc5085",
-     "title": "Folklórny tanec",
+     "id": "festivaly-vp3789",
+     "title": "Husle",
      "place": "",
-     "alt": "Tanečník v ľudovom kroji a tanečnica v kvetovanej sukni a šatke sa držia pri tanci na pódiu.",
+     "alt": "Muž v bielej košeli hrá na husle pri mikrofóne, v pozadí svetelná konštrukcia.",
      "w": 1600,
-     "h": 2405,
+     "h": 1067,
      "widths": [
       480,
       960,
       1600
      ],
-     "color": "#282828",
-     "file": "festivaly-DSC5085"
-    },
-    {
-     "id": "festivaly-dsc7617",
-     "title": "Pred davom",
-     "place": "",
-     "alt": "Tri postavy v čiernom stoja na pódiu pred početným davom na námestí, v pozadí stromy a domy.",
-     "w": 1600,
-     "h": 1060,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#f8f8f8",
-     "file": "festivaly-DSC7617"
-    },
-    {
-     "id": "festivaly-dsc7960",
-     "title": "Dav pred pódiom",
-     "place": "Festival Lumen",
-     "alt": "Dav s mobilmi nad hlavami stojí pred osvetleným pódiom s nápisom festivalu.",
-     "w": 1600,
-     "h": 1060,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#181818",
-     "file": "festivaly-DSC7960"
-    },
-    {
-     "id": "festivaly-dsc8060",
-     "title": "Dav",
-     "place": "",
-     "alt": "Ľudia v dave dvíhajú ruky pred pódiom osvetleným fialovým a ružovým svetlom.",
-     "w": 1600,
-     "h": 1060,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#281818",
-     "file": "festivaly-DSC8060"
-    },
-    {
-     "id": "festivaly-dsc8456",
-     "title": "Gitarista na námestí",
-     "place": "",
-     "alt": "Gitarista v tmavom tričku hrá na pódiu pred davom na námestí.",
-     "w": 1600,
-     "h": 1065,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#d8b8a8",
-     "file": "festivaly-DSC8456"
+     "color": "#c8d8d8",
+     "file": "festivaly-vp3789"
     },
     {
      "id": "festivaly-dsc8667",
@@ -1126,34 +1141,19 @@
      "file": "festivaly-DSC8667"
     },
     {
-     "id": "festivaly-dsc9008",
-     "title": "V reflektoroch",
+     "id": "festivaly-vp8349",
+     "title": "Basgitarista",
      "place": "",
-     "alt": "Muž v svetlom oblečení stojí na pódiu v reflektoroch a modrom dyme.",
+     "alt": "Basgitarista v modrej košeli hrá na pódiu, za ním bicie a svetelná konštrukcia.",
      "w": 1600,
-     "h": 2400,
+     "h": 1060,
      "widths": [
       480,
       960,
       1600
      ],
-     "color": "#182828",
-     "file": "festivaly-DSC9008"
-    },
-    {
-     "id": "festivaly-vp3789",
-     "title": "Husle",
-     "place": "",
-     "alt": "Muž v bielej košeli hrá na husle pri mikrofóne, v pozadí svetelná konštrukcia.",
-     "w": 1600,
-     "h": 1067,
-     "widths": [
-      480,
-      960,
-      1600
-     ],
-     "color": "#c8d8d8",
-     "file": "festivaly-vp3789"
+     "color": "#282828",
+     "file": "festivaly-vp8349"
     },
     {
      "id": "festivaly-vp3978",
@@ -1171,34 +1171,34 @@
      "file": "festivaly-vp3978"
     },
     {
-     "id": "festivaly-vp4635",
-     "title": "Klávesy",
+     "id": "festivaly-dsc9008",
+     "title": "V reflektoroch",
      "place": "",
-     "alt": "Klávesista stojí za klávesami medzi modrými a oranžovými svetelnými lúčmi.",
+     "alt": "Muž v svetlom oblečení stojí na pódiu v reflektoroch a modrom dyme.",
      "w": 1600,
-     "h": 1067,
+     "h": 2400,
      "widths": [
       480,
       960,
       1600
      ],
-     "color": "#482828",
-     "file": "festivaly-vp4635"
+     "color": "#182828",
+     "file": "festivaly-DSC9008"
     },
     {
-     "id": "festivaly-vp8349",
-     "title": "Basgitarista",
+     "id": "festivaly-dsc5085",
+     "title": "Folklórny tanec",
      "place": "",
-     "alt": "Basgitarista v modrej košeli hrá na pódiu, za ním bicie a svetelná konštrukcia.",
+     "alt": "Tanečník v ľudovom kroji a tanečnica v kvetovanej sukni a šatke sa držia pri tanci na pódiu.",
      "w": 1600,
-     "h": 1060,
+     "h": 2405,
      "widths": [
       480,
       960,
       1600
      ],
      "color": "#282828",
-     "file": "festivaly-vp8349"
+     "file": "festivaly-DSC5085"
     }
    ]
   },

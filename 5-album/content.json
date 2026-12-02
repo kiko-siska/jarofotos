@@ -1560,7 +1560,7 @@
   "back": "← Späť na web",
   "downloadAll": "Stiahnuť galériu",
   "empty": "Fotky do tejto galérie ešte nahrávam. Skúste to neskôr, alebo mi napíšte na Instagram.",
-  "apiUrl": "",
+  "apiUrl": "https://script.google.com/macros/s/AKfycbzqdc5FWvnPoX-1WY7NEh2VGYEeWfxe_7bvQLYp7f7qdre_jHvoIUHBJ-BssFRHkHsuRQ/exec",
   "demo": [
    {
     "id": "svadobna-kytica",

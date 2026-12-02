@@ -15,6 +15,9 @@
   function init(options) {
     var o = options || {};
     var selector = o.selector || 'a[data-lightbox]';
+    // Optional: when a link sits inside this container, arrows stay within that container only.
+    // Keeps separate preview rows (e.g. one per category) from flowing into each other.
+    var groupSelector = o.group || '';
     if (typeof HTMLDialogElement === 'undefined') return { open: function () {} };
 
     var dlg, img, cap, count, dl;
@@ -78,8 +81,9 @@
       stage.addEventListener('pointercancel', function () { x0 = null; });
     }
 
-    function collect() {
-      items = Array.prototype.filter.call(document.querySelectorAll(selector), function (a) {
+    function collect(scope) {
+      var root = scope || document;
+      items = Array.prototype.filter.call(root.querySelectorAll(selector), function (a) {
         return !a.closest('[hidden]');
       });
       // Some grids (direction 5's category view) are dealt into columns for layout, so DOM order
@@ -113,7 +117,8 @@
 
     function open(a) {
       build();
-      collect();
+      var scope = groupSelector && a.closest ? a.closest(groupSelector) : null;
+      collect(scope);
       var i = items.indexOf(a);
       if (i < 0) return;
       show(i);

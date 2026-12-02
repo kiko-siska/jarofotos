@@ -9,7 +9,9 @@
   var TITLE = document.title;
   var lastCat = null; // category whose view is open, to return to it on Back
 
-  JFLightbox({ selector: 'a[data-lightbox]', download: true, downloadIcon: true, captions: false });
+  // Every strip tile belongs to the lightbox, including the .more ones CSS hides on the home page,
+  // so arrows keep moving through the same category before wrapping around.
+  JFLightbox({ selector: 'a[data-lightbox], .strip a.t', group: '.strip, #kat-grid', download: true, downloadIcon: true, captions: false });
 
   // ---------- menu: mark the section in view, keep the marked link visible in the scrolling row ----------
   var links = [].slice.call(menu.querySelectorAll('a[href^="#"]'));

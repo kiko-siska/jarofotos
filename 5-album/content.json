@@ -17,7 +17,7 @@
   "portfolioButton": "Portfólio",
   "contactButton": "Kontakt",
   "portrait": {
-   "id": "portret-1p114",
+   "id": "portret-1a5n1",
    "alt": "Portrét Jaromíra Marka.",
    "w": 1600,
    "h": 2400,
@@ -26,7 +26,7 @@
     960,
     1600
    ],
-   "color": "#404c4f",
+   "color": "#281f15",
    "ext": "jpg"
   }
  },

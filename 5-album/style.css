@@ -126,6 +126,8 @@ html:not(.js) .cat-all{display:none}
 .c-list small{display:block;color:var(--mute);font-size:14px}
 .c-list a{display:inline-flex;align-items:center;min-height:44px;font-size:20px;text-decoration:none;overflow-wrap:anywhere}
 .c-list a:hover{color:var(--coral)}
+/* contact links are clickable, so show the hand cursor despite the static-cursor rule below */
+.c-list a{cursor:pointer!important}
 
 /* ---------- footer ---------- */
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}

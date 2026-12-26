@@ -37,7 +37,7 @@ h1,h2{font-size:clamp(38px,6.2vw,80px)}
 .menu::-webkit-scrollbar{display:none}
 .menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;white-space:nowrap;text-decoration:none;color:var(--mute);font-size:15px;font-weight:500;transition:color .2s,box-shadow .2s,transform .2s ease}
 .menu a:hover{color:var(--ink);transform:translateY(-3px)}
-.menu a[aria-current="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--coral)}
+.menu a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--coral)}
 .menu a:focus-visible{outline-offset:-2px}
 
 /* ---------- buttons ---------- */
@@ -62,6 +62,7 @@ h1,h2{font-size:clamp(38px,6.2vw,80px)}
 .about__grid{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center;width:100%}
 .portrait{aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:var(--bg-2)}
 .portrait img{width:100%;height:100%;object-fit:cover}
+.kicker{display:block;margin-bottom:16px;color:var(--mute);font-size:19px;font-weight:500;letter-spacing:0;line-height:1.3}
 .about p{max-width:46ch;margin-top:22px;color:var(--mute);font-size:19px}
 
 /* ---------- kód pre klientov ---------- */
@@ -81,7 +82,6 @@ h1,h2{font-size:clamp(38px,6.2vw,80px)}
 .cat-head h2{font-size:clamp(34px,4.8vw,62px)}
 .cat-all{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;text-decoration:none;transition:background-color .25s,color .25s,border-color .25s}
 .cat-all:hover{background:transparent;color:var(--ink)}
-html:not(.js) .cat-all{display:none}
 .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .t{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:var(--bg-2);cursor:zoom-in}
 .t img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -91,15 +91,19 @@ html:not(.js) .cat-all{display:none}
 .js .t.more{display:none}
 .t.ph{display:grid;place-items:center;border:1px dashed var(--line);color:var(--mute);font-size:13px;cursor:default}
 
-/* ---------- category view (his #kat-...) ---------- */
-#kat-view{min-height:70vh;padding:40px 0 80px}
+/* ---------- category pages (/svadby/ ...), his former #kat-... view ---------- */
+.kat{min-height:70vh;padding:40px 0 80px}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:18px;color:var(--coral);font-weight:600;text-decoration:none}
 .back:hover{text-decoration:underline}
-#kat-title:focus{outline:none}
-#kat-view p.n{margin:10px 0 40px;color:var(--mute)}
+.kat__intro{max-width:62ch;margin-top:22px;color:var(--mute);font-size:19px}
+.kat__intro p+p{margin-top:14px}
+.kat p.n{margin:18px 0 40px;color:var(--mute)}
 /* the new treatment applies only to the full-category gallery opened by "Zobraziť všetky" */
 .masonry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;align-items:start}
 .masonry__col{display:flex;flex-direction:column;gap:28px;min-width:0}
+/* before kategoria.js deals the photos into columns, and without JS */
+.masonry--flat{display:block;columns:4;column-gap:28px}
+.masonry--flat a{margin-bottom:28px;break-inside:avoid}
 .masonry a{position:relative;display:block;overflow:hidden;background:var(--bg-2);transition:box-shadow .6s ease}
 .masonry img{display:block;width:100%;height:auto;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
 .masonry a:hover{z-index:2;box-shadow:0 12px 28px rgba(0,0,0,.28)}
@@ -109,6 +113,7 @@ html:not(.js) .cat-all{display:none}
 .reviews{padding:72px 0;background:var(--bg-2);border-block:1px solid var(--line)}
 .reviews__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px;align-items:start}
 .review{text-align:center}
+.review--one{max-width:62ch;margin:0 auto}
 .review__head{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px;text-align:left}
 .review__avatar{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--bg);color:var(--coral);font-weight:700;font-size:16px;letter-spacing:.02em;overflow:hidden}
 .review__avatar img{width:100%;height:100%;object-fit:cover}
@@ -160,6 +165,8 @@ html:not(.js) .cat-all{display:none}
   .reviews__grid{grid-template-columns:1fr;gap:56px}
   .masonry{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .masonry__col{gap:20px}
+  .masonry--flat{columns:2;column-gap:20px}
+  .masonry--flat a{margin-bottom:20px}
 }
 @media (max-width:760px){
   html{scroll-padding-top:116px}

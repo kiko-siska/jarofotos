@@ -32,42 +32,67 @@
 <link rel="icon" href="favicon-photo-144.png" type="image/png" sizes="144x144">
 <link rel="apple-touch-icon" href="apple-touch-icon-photo.png">
 <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261226">
 <script>/* his fade-up reveal, switched on only when it can finish: JS on, IntersectionObserver present, motion allowed */
 document.documentElement.classList.add('js');
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('rv-on');</script>
 <script type="application/ld+json">
-[
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://jarofotos.sk/#website",
-    "url": "https://jarofotos.sk/",
-    "name": "Jarofotos",
-    "inLanguage": "sk",
-    "publisher": { "@id": "https://jarofotos.sk/#jaro" }
+   "@type": "WebSite",
+   "@id": "https://jarofotos.sk/#website",
+   "url": "https://jarofotos.sk/",
+   "name": "Jarofotos",
+   "inLanguage": "sk",
+   "publisher": {
+    "@id": "https://jarofotos.sk/#jaro"
+   }
   },
   {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://jarofotos.sk/#jaro",
-    "name": "Jaromír Marek",
-    "alternateName": "Jarofotos",
-    "jobTitle": "Fotograf",
-    "description": "Fotograf z Trnavy: stužkové, svadby, festivaly, firemné eventy a ostatné spoločenské udalosti.",
-    "url": "https://jarofotos.sk/",
-    "image": "https://jarofotos.sk/og-svadby.jpg",
-    "telephone": "+421911638109",
-    "email": "jaromarekofficial@gmail.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Trnava", "addressCountry": "SK" },
-    "knowsAbout": ["stužkové fotografie", "svadobná fotografia", "festivalová fotografia", "eventová fotografia"],
-    "sameAs": [
-      "https://www.instagram.com/jarofotos/",
-      "https://www.facebook.com/jarohlicek/"
-    ]
+   "@type": "Person",
+   "@id": "https://jarofotos.sk/#jaro",
+   "name": "Jaromír Marek",
+   "alternateName": "Jarofotos",
+   "jobTitle": "Fotograf",
+   "url": "https://jarofotos.sk/",
+   "image": "https://jarofotos.sk/assets/img/portret-05187-1600.webp",
+   "telephone": "+421911638109",
+   "email": "jaromarekofficial@gmail.com",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Trnava",
+    "addressCountry": "SK"
+   },
+   "knowsAbout": [
+    "stužkové fotografie",
+    "svadobná fotografia",
+    "festivalová fotografia",
+    "eventová fotografia"
+   ],
+   "sameAs": [
+    "https://www.instagram.com/jarofotos/",
+    "https://www.facebook.com/jarohlicek/"
+   ]
+  },
+  {
+   "@type": "ProfilePage",
+   "@id": "https://jarofotos.sk/#stranka",
+   "url": "https://jarofotos.sk/",
+   "name": "Jarofotos | Fotograf Trnava: stužkové, svadby, festivaly",
+   "inLanguage": "sk",
+   "isPartOf": {
+    "@id": "https://jarofotos.sk/#website"
+   },
+   "mainEntity": {
+    "@id": "https://jarofotos.sk/#jaro"
+   }
   }
-]
+ ]
+}
 </script>
 </head>
 <body>
@@ -86,9 +111,9 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 <div id="home">
 
   <section class="about" id="o-mne" aria-labelledby="h-about"><div class="wrap about__grid">
-    <div class="portrait rev"><img src="../assets/img/portret-05187-960.jpg" srcset="../assets/img/portret-05187-480.jpg 480w, ../assets/img/portret-05187-960.jpg 960w, ../assets/img/portret-05187-1600.jpg 1600w" sizes="(min-width: 1160px) 476px, (min-width: 861px) 42vw, (min-width: 521px) 380px, calc(100vw - 32px)" width="1600" height="2400" alt="Portrét Jaromíra Marka." loading="eager" decoding="async" fetchpriority="high"></div>
+    <div class="portrait rev"><img src="../assets/img/portret-05187-720.webp" srcset="../assets/img/portret-05187-480.webp 480w, ../assets/img/portret-05187-720.webp 720w, ../assets/img/portret-05187-960.webp 960w, ../assets/img/portret-05187-1600.webp 1600w" sizes="(min-width: 1160px) 476px, (min-width: 861px) 42vw, (min-width: 521px) 380px, calc(100vw - 32px)" width="1600" height="2400" alt="Portrét Jaromíra Marka." loading="eager" decoding="async" fetchpriority="high"></div>
     <div class="rev">
-      <h1 id="h-about">Volám sa Jaro.</h1>
+      <h1 id="h-about"><span class="kicker">Jaromír Marek, fotograf z Trnavy</span> Volám sa Jaro.</h1>
       <p>Som z Trnavy a fotím eventy. Fotiť som začal, keď som mal 15 rokov a odvtedy je to neodmysliteľná súčasť môjho života. Venujem sa predovšetkým foteniu stužkových, svadieb, festivalov, firemných eventov a ostatných spoločenských udalostí. Ak chcete, aby aj vaše fotky naozaj vynikli, neváhajte ma kontaktovať. Teším sa na spoluprácu s vami!</p>
       <div class="row"><a class="btn" href="#stuzkove">Portfólio</a><a class="btn ghost" href="#kontakt">Kontakt</a></div>
     </div>
@@ -108,7 +133,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 
   <section class="cat" id="stuzkove" aria-labelledby="h-stuzkove"><div class="wrap">
-    <div class="cat-head rev"><h2 id="h-stuzkove">Stužkové</h2><a class="cat-all" href="#kat-stuzkove">Zobraziť všetky (31) →</a></div>
+    <div class="cat-head rev"><h2 id="h-stuzkove">Stužkové</h2><a class="cat-all" href="stuzkove/">Zobraziť všetky (31) →</a></div>
     <div class="strip">
       <a class="t rev" href="../assets/img/stuzkove-8683-1600.webp" data-lightbox data-caption="Svietiace písmená"><img src="../assets/img/stuzkove-8683-960.webp" srcset="../assets/img/stuzkove-8683-480.webp 480w, ../assets/img/stuzkove-8683-960.webp 960w, ../assets/img/stuzkove-8683-1600.webp 1600w" sizes="(min-width: 861px) 214px, 42vw" width="1600" height="1067" alt="Veľké čierne číslo a písmená so zapálenými sviečkami na stole v ružovom a fialovom svetle." loading="lazy" decoding="async"></a>
       <a class="t rev" href="../assets/img/stuzkove-6232-1600.webp" data-lightbox data-caption="Pripínanie stužky"><img src="../assets/img/stuzkove-6232-960.webp" srcset="../assets/img/stuzkove-6232-480.webp 480w, ../assets/img/stuzkove-6232-960.webp 960w, ../assets/img/stuzkove-6232-1600.webp 1600w" sizes="(min-width: 861px) 214px, 42vw" width="1600" height="1067" alt="Mladík v tmavom obleku sklonil hlavu, žena v bordových šatách mu pripína stužku na sako." loading="lazy" decoding="async"></a>
@@ -146,7 +171,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 
   <section class="cat" id="svadby" aria-labelledby="h-svadby"><div class="wrap">
-    <div class="cat-head rev"><h2 id="h-svadby">Svadby</h2><a class="cat-all" href="#kat-svadby">Zobraziť všetky (29) →</a></div>
+    <div class="cat-head rev"><h2 id="h-svadby">Svadby</h2><a class="cat-all" href="svadby/">Zobraziť všetky (29) →</a></div>
     <div class="strip">
       <a class="t rev" href="../assets/img/svadby-8119-1600.webp" data-lightbox data-caption="Kytica"><img src="../assets/img/svadby-8119-960.webp" srcset="../assets/img/svadby-8119-480.webp 480w, ../assets/img/svadby-8119-960.webp 960w, ../assets/img/svadby-8119-1600.webp 1600w" sizes="(min-width: 861px) 214px, 42vw" width="1600" height="2400" alt="Ruka drží svadobnú kyticu z ružových kvetov proti modrej oblohe s oblakmi." loading="lazy" decoding="async"></a>
       <a class="t rev" href="../assets/img/svadby-8061-1600.webp" data-lightbox data-caption="Čelo na čelo"><img src="../assets/img/svadby-8061-960.webp" srcset="../assets/img/svadby-8061-480.webp 480w, ../assets/img/svadby-8061-960.webp 960w, ../assets/img/svadby-8061-1600.webp 1600w" sizes="(min-width: 861px) 214px, 42vw" width="1600" height="2400" alt="Čiernobiela fotografia: nevesta so závojom a kyticou a ženích stoja tvárou k sebe a dotýkajú sa čelami." loading="lazy" decoding="async"></a>
@@ -182,7 +207,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 
   <section class="cat" id="festivaly" aria-labelledby="h-festivaly"><div class="wrap">
-    <div class="cat-head rev"><h2 id="h-festivaly">Festivaly</h2><a class="cat-all" href="#kat-festivaly">Zobraziť všetky (16) →</a></div>
+    <div class="cat-head rev"><h2 id="h-festivaly">Festivaly</h2><a class="cat-all" href="festivaly/">Zobraziť všetky (16) →</a></div>
     <div class="strip">
       <a class="t rev" href="../assets/img/festivaly-dsc8014-1600.webp" data-lightbox data-caption="Ruky hore, Festival Lumen"><img src="../assets/img/festivaly-dsc8014-960.webp" srcset="../assets/img/festivaly-dsc8014-480.webp 480w, ../assets/img/festivaly-dsc8014-960.webp 960w, ../assets/img/festivaly-dsc8014-1600.webp 1600w" sizes="(min-width: 861px) 214px, 42vw" width="1600" height="1060" alt="Dav so zdvihnutými rukami a mobilmi stojí pred pódiom osvetleným oranžovými reflektormi." loading="lazy" decoding="async"></a>
       <a class="t rev" href="../assets/img/festivaly-dsc7617-1600.webp" data-lightbox data-caption="Pred davom"><img src="../assets/img/festivaly-dsc7617-960.webp" srcset="../assets/img/festivaly-dsc7617-480.webp 480w, ../assets/img/festivaly-dsc7617-960.webp 960w, ../assets/img/festivaly-dsc7617-1600.webp 1600w" sizes="(min-width: 861px) 214px, 42vw" width="1600" height="1060" alt="Tri postavy v čiernom stoja na pódiu pred početným davom na námestí, v pozadí stromy a domy." loading="lazy" decoding="async"></a>
@@ -205,7 +230,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 
   <section class="cat" id="hobby" aria-labelledby="h-hobby"><div class="wrap">
-    <div class="cat-head rev"><h2 id="h-hobby">Hobby</h2><a class="cat-all" href="#kat-hobby">Zobraziť všetky (19) →</a></div>
+    <div class="cat-head rev"><h2 id="h-hobby">Hobby</h2><a class="cat-all" href="hobby/">Zobraziť všetky (19) →</a></div>
     <div class="strip">
       <a class="t rev" href="../assets/img/hobby-dsc5013-1600.webp" data-lightbox data-caption="Súľovské skaly"><img src="../assets/img/hobby-dsc5013-960.webp" srcset="../assets/img/hobby-dsc5013-480.webp 480w, ../assets/img/hobby-dsc5013-960.webp 960w, ../assets/img/hobby-dsc5013-1600.webp 1600w" sizes="(min-width: 861px) 214px, 42vw" width="1600" height="1067" alt="Skalný útvar v teplom svetle, v popredí spadnutý strom a borovice." loading="lazy" decoding="async"></a>
       <a class="t rev" href="../assets/img/hobby-dsc6670-1600.webp" data-lightbox data-caption="Kalvária, Banská Štiavnica"><img src="../assets/img/hobby-dsc6670-960.webp" srcset="../assets/img/hobby-dsc6670-480.webp 480w, ../assets/img/hobby-dsc6670-960.webp 960w, ../assets/img/hobby-dsc6670-1600.webp 1600w" sizes="(min-width: 861px) 214px, 42vw" width="1600" height="1060" alt="Kostol Kalvárie na kopci medzi lesmi, na svahoch leží sneh." loading="lazy" decoding="async"></a>
@@ -237,7 +262,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
       <article class="review rev">
         <div class="review__head">
-          <div class="review__avatar" aria-hidden="true"><img src="../assets/img/review-monika.jpg" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
+          <div class="review__avatar" aria-hidden="true"><img src="../assets/img/review-monika-192.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
           <div class="review__id">
             <p class="review__name">Monika &amp; Ondrej</p>
             <p class="review__role"></p>
@@ -248,7 +273,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
       <article class="review rev">
         <div class="review__head">
-          <div class="review__avatar" aria-hidden="true"><img src="../assets/img/review-mirka.jpg" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
+          <div class="review__avatar" aria-hidden="true"><img src="../assets/img/review-mirka-192.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
           <div class="review__id">
             <p class="review__name">Mirka</p>
             <p class="review__role">Oktáva A Gymnázium Sereď</p>
@@ -259,7 +284,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
       <article class="review rev">
         <div class="review__head">
-          <div class="review__avatar" aria-hidden="true"><img src="../assets/img/review-david-2.jpg" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
+          <div class="review__avatar" aria-hidden="true"><img src="../assets/img/review-david-2-192.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
           <div class="review__id">
             <p class="review__name">Dávid Durdjak</p>
             <p class="review__role">filmový režisér</p>
@@ -295,18 +320,12 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 </div>
 
-<section id="kat-view" aria-labelledby="kat-title" hidden><div class="wrap">
-  <a class="back" id="kat-back" href="#stuzkove">← Späť na galériu</a>
-  <h1 id="kat-title" tabindex="-1"></h1>
-  <p class="n" id="kat-count" data-label="Počet fotografií:"></p>
-  <div class="masonry" id="kat-grid"></div>
-</div></section>
 </main>
 
 <div class="wrap"><footer class="foot"><span>© 2026 Jarofotos</span><span>Všetky práva vyhradené.</span></footer></div>
 
 <script src="galeria/config.js"></script>
 <script src="../assets/js/lightbox.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=20261226"></script>
 </body>
 </html>

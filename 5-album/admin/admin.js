@@ -2,7 +2,7 @@
    Everything the visitors see is published as ONE GitHub commit made from this page (see github.js); the pages are rendered
    here with the same module the local build uses (render.js), so what is published is what the preview shows.
    Codes for client galleries go to the Apps Script instead (gas.js): those photos must stay private, the repo is public. */
-import { renderAll, renderHome, safeHref, safeApiUrl, photoFile, STRIP_SLOTS } from './render.js';
+import { renderAll, renderHome, safeHref, safeApiUrl, photoFile, STRIP_SLOTS } from './render.js?v=20261226';
 import { GitHub, GitHubError } from './github.js';
 import { processImage, readBytes } from './images.js';
 import { gasCall, GasError } from './gas.js';
@@ -233,11 +233,12 @@ async function connect({ repo, branch, secrets }, fail) {
 }
 
 async function loadContent() {
-  const [c, home, gal] = await Promise.all([
+  const [c, home, gal, kat] = await Promise.all([
     S.gh.file('5-album/content.json'), S.gh.file('5-album/admin/templates/home.html'), S.gh.file('5-album/admin/templates/galeria.html'),
+    S.gh.file('5-album/admin/templates/kategoria.html'),
   ]);
-  if (!c || !home || !gal) throw new GitHubError('missing', 'V repozitári chýba 5-album/content.json alebo šablóny stránok. Je to správny repozitár a vetva?');
-  S.loaded = { json: c.text, sha: c.sha, templates: { home: home.text, galeria: gal.text }, shas: { home: home.sha, galeria: gal.sha } };
+  if (!c || !home || !gal || !kat) throw new GitHubError('missing', 'V repozitári chýba 5-album/content.json alebo šablóny stránok. Je to správny repozitár a vetva?');
+  S.loaded = { json: c.text, sha: c.sha, templates: { home: home.text, galeria: gal.text, kategoria: kat.text }, shas: { home: home.sha, galeria: gal.sha, kategoria: kat.sha } };
   S.content = JSON.parse(c.text);
   for (const s of S.staged.values()) for (const u of Object.values(s.urls)) URL.revokeObjectURL(u);
   S.staged = new Map(); S.removed = new Set();
@@ -454,7 +455,7 @@ const FIELDS = [
     ['menu.logo', 'Názov v hlavičke'], ['menu.about', 'Menu: O mne'], ['menu.client', 'Menu: Vaša galéria'], ['menu.reviews', 'Menu: Recenzie'], ['menu.contact', 'Menu: Kontakt'],
   ] },
   { title: 'O mne', portrait: true, fields: [
-    ['about.heading', 'Nadpis'], ['about.text', 'Text o vás', 'area', 'Prázdny riadok medzi odsekmi vytvorí nový odsek.'],
+    ['about.kicker', 'Riadok nad nadpisom (pomáha Googlu)'], ['about.heading', 'Nadpis'], ['about.text', 'Text o vás', 'area', 'Prázdny riadok medzi odsekmi vytvorí nový odsek.'],
     ['about.portfolioButton', 'Tlačidlo: Portfólio'], ['about.contactButton', 'Tlačidlo: Kontakt'],
     ['about.portrait.alt', 'Popis vašej fotky pre nevidiacich', 'area', 'Čo je na fotke vidieť. Číta ho čítačka obrazovky.'],
   ] },
@@ -466,6 +467,10 @@ const FIELDS = [
     ['labels.showAll', 'Odkaz na všetky fotky', 'text', '„{n}“ sa nahradí počtom fotiek.'], ['labels.placeholderTile', 'Prázdne políčko (kým je v kategórii menej než 5 fotiek)'],
     ['labels.back', 'Odkaz späť z kategórie'], ['labels.count', 'Popis počtu fotiek v kategórii'],
   ] },
+  { title: 'Stránky kategórií (Google)', fields: [0, 1, 2, 3].flatMap((i) => [
+    [`categories.${i}.seo.heading`, `Kategória č. ${i + 1}: nadpis stránky`], [`categories.${i}.seo.intro`, `Kategória č. ${i + 1}: úvodný text`, 'area'],
+    [`categories.${i}.seo.title`, `Kategória č. ${i + 1}: názov v Googli`, 'text', 'Najlepšie do 60 znakov.'], [`categories.${i}.seo.description`, `Kategória č. ${i + 1}: popis v Googli`, 'area', 'Najlepšie do 155 znakov.'],
+  ]) },
   { title: 'Recenzie', list: 'reviews', fields: [['reviews.heading', 'Nadpis (viditeľný len pre čítačky obrazovky)']] },
   { title: 'Kontakt', list: 'contact', fields: [['contact.heading', 'Nadpis'], ['contact.intro', 'Úvodný text', 'area']] },
   { title: 'Pätička', fields: [['footer.left', 'Ľavá strana'], ['footer.right', 'Pravá strana']] },
@@ -766,8 +771,8 @@ function previewHtml() {
   const url = (p, w) => { const s = S.staged.get(p.id); return s ? s.urls[w] : `${SITE_ROOT}${photoFile(p, w)}`; };
   const html = renderHome(S.loaded.templates.home, c, { url, R: SITE_ROOT });
   const dir = `${SITE_ROOT}5-album/`;
-  return html.replace('href="style.css"', `href="${dir}style.css"`).replace('src="galeria/config.js"', `src="${dir}galeria/config.js"`)
-    .replace('src="main.js"', `src="${dir}main.js"`).replace('action="galeria/"', `action="${dir}galeria/"`);
+  return html.replace(/href="(style\.css[^"]*)"/, `href="${dir}$1"`).replace('src="galeria/config.js"', `src="${dir}galeria/config.js"`)
+    .replace(/src="(main\.js[^"]*)"/, `src="${dir}$1"`).replace('action="galeria/"', `action="${dir}galeria/"`);
 }
 
 function openPreview() {
@@ -811,6 +816,7 @@ async function openPublish() {
     go.disabled = true; cancel.disabled = true;
     try {
       const c = finalContent();
+      c.updated = new Date().toISOString().slice(0, 10); // the date Google reads in sitemap.xml
       const pages = renderAll(S.loaded.templates, c);
       const json = JSON.stringify(c, null, 1) + '\n';
       const files = [
@@ -829,7 +835,7 @@ async function openPublish() {
       status.textContent = 'Nahrávam…';
       const r = await S.gh.commit({
         message: commitMessage(s), files, deletes,
-        guard: [{ path: '5-album/content.json', sha: S.loaded.sha }, { path: '5-album/admin/templates/home.html', sha: S.loaded.shas.home }, { path: '5-album/admin/templates/galeria.html', sha: S.loaded.shas.galeria }],
+        guard: [{ path: '5-album/content.json', sha: S.loaded.sha }, { path: '5-album/admin/templates/home.html', sha: S.loaded.shas.home }, { path: '5-album/admin/templates/galeria.html', sha: S.loaded.shas.galeria }, { path: '5-album/admin/templates/kategoria.html', sha: S.loaded.shas.kategoria }],
         onProgress: (e) => {
           if (e.stage === 'upload') { bar.style.width = `${Math.round((e.done / e.total) * 90)}%`; status.textContent = `Nahrávam súbory ${e.done} z ${e.total}…`; }
           else { bar.style.width = '95%'; status.textContent = 'Ukladám zmenu…'; }

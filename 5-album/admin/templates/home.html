@@ -32,42 +32,14 @@
 <link rel="icon" href="favicon-photo-144.png" type="image/png" sizes="144x144">
 <link rel="apple-touch-icon" href="apple-touch-icon-photo.png">
 <link rel="preload" href="{{R}}assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{R}}assets/fonts/schibsted-grotesk-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{R}}assets/css/base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261226">
 <script>/* his fade-up reveal, switched on only when it can finish: JS on, IntersectionObserver present, motion allowed */
 document.documentElement.classList.add('js');
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('rv-on');</script>
 <script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://jarofotos.sk/#website",
-    "url": "https://jarofotos.sk/",
-    "name": "Jarofotos",
-    "inLanguage": "sk",
-    "publisher": { "@id": "https://jarofotos.sk/#jaro" }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://jarofotos.sk/#jaro",
-    "name": "Jaromír Marek",
-    "alternateName": "Jarofotos",
-    "jobTitle": "Fotograf",
-    "description": "Fotograf z Trnavy: stužkové, svadby, festivaly, firemné eventy a ostatné spoločenské udalosti.",
-    "url": "https://jarofotos.sk/",
-    "image": "https://jarofotos.sk/og-svadby.jpg",
-    "telephone": "+421911638109",
-    "email": "jaromarekofficial@gmail.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Trnava", "addressCountry": "SK" },
-    "knowsAbout": ["stužkové fotografie", "svadobná fotografia", "festivalová fotografia", "eventová fotografia"],
-    "sameAs": [
-      "https://www.instagram.com/jarofotos/",
-      "https://www.facebook.com/jarohlicek/"
-    ]
-  }
-]
+{{{jsonLd}}}
 </script>
 </head>
 <body>
@@ -88,7 +60,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
   <section class="about" id="o-mne" aria-labelledby="h-about"><div class="wrap about__grid">
     <div class="portrait rev">{{{about.portraitHtml}}}</div>
     <div class="rev">
-      <h1 id="h-about">{{about.heading}}</h1>
+      <h1 id="h-about">{{#about.kickers}}<span class="kicker">{{kicker}}</span> {{/about.kickers}}{{about.heading}}</h1>
       {{{paras about.text}}}
       <div class="row"><a class="btn" href="#{{categories.0.id}}">{{about.portfolioButton}}</a><a class="btn ghost" href="#kontakt">{{about.contactButton}}</a></div>
     </div>
@@ -108,7 +80,7 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 {{#categories}}
   <section class="cat" id="{{id}}" aria-labelledby="h-{{id}}"><div class="wrap">
-    <div class="cat-head rev"><h2 id="h-{{id}}">{{name}}</h2><a class="cat-all" href="#kat-{{id}}">{{showAll}}</a></div>
+    <div class="cat-head rev"><h2 id="h-{{id}}">{{name}}</h2><a class="cat-all" href="{{id}}/">{{showAll}}</a></div>
     <div class="strip">
       {{{strip}}}
     </div>
@@ -152,18 +124,12 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
 
 </div>
 
-<section id="kat-view" aria-labelledby="kat-title" hidden><div class="wrap">
-  <a class="back" id="kat-back" href="#{{categories.0.id}}">{{labels.back}}</a>
-  <h1 id="kat-title" tabindex="-1"></h1>
-  <p class="n" id="kat-count" data-label="{{labels.count}}"></p>
-  <div class="masonry" id="kat-grid"></div>
-</div></section>
 </main>
 
 <div class="wrap"><footer class="foot"><span>{{footer.left}}</span><span>{{footer.right}}</span></footer></div>
 
 <script src="galeria/config.js"></script>
 <script src="{{R}}assets/js/lightbox.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=20261226"></script>
 </body>
 </html>

@@ -13,6 +13,7 @@ export const STRIP_SLOTS = 5; // tiles visible per category strip on the home pa
 export const CATEGORY_IDS = ['stuzkove', 'svadby', 'festivaly', 'hobby']; // Jaro removed "Eventy" on 2026-11-24; the files stay in the repo
 
 const ESC = { '&': '&amp;', '"': '&quot;', '<': '&lt;' };
+export const SITE_URL = 'https://jarofotos.sk/'; // absolute URLs for search engines (canonical, sitemap, structured data)
 export const esc = (s) => String(s ?? '').replace(/[&"<]/g, (c) => ESC[c]);
 
 /** Where one size of a photo lives. `opts.url` lets the admin preview point staged photos at in-memory blobs. */
@@ -60,6 +61,80 @@ export function stripHtml(cat, o, labels) {
   const out = cat.photos.map(tile);
   for (let i = cat.photos.length; i < STRIP_SLOTS; i++) out.push(`<div class="t ph rev" aria-hidden="true">${esc(labels.placeholderTile)}</div>`);
   return out.join('\n      ');
+}
+
+/** Every photo of a category, in order, for its own page (/svadby/ …). kategoria.js deals them into columns. */
+export function gridHtml(cat, o) {
+  const url = urlOf(o.R, o);
+  return cat.photos.map((p, i) => `<a href="${url(p, largest(p))}" data-lightbox data-order="${i}">` +
+    `${imgTag(p, o, { sizes: '(min-width: 1160px) 266px, (min-width: 600px) 22vw, 45vw', loading: i < 4 ? 'eager' : 'lazy', prio: i === 0 ? 'high' : '' })}</a>`).join('\n    ');
+}
+
+// ---------- structured data and sitemap ----------
+// Known facts only: no ratings, no prices, no street address. Phone, e-mail and profiles come from the contact list,
+// so an edit in the admin reaches Google too.
+const absPhoto = (p, w) => SITE_URL + photoFile(p, w);
+const jsonLd = (graph) => JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1).replace(/</g, '\\u003c');
+
+function owner(content) {
+  const hrefs = content.contact.items.map((i) => String(i.href).trim());
+  const pick = (scheme) => { const h = hrefs.find((x) => x.toLowerCase().startsWith(scheme)); return h && h.slice(scheme.length); };
+  const phone = pick('tel:'), email = pick('mailto:');
+  return {
+    '@type': 'Person', '@id': `${SITE_URL}#jaro`, name: 'Jaromír Marek', alternateName: 'Jarofotos', jobTitle: 'Fotograf', url: SITE_URL,
+    image: absPhoto(content.about.portrait, largest(content.about.portrait)),
+    ...(phone ? { telephone: phone } : {}), ...(email ? { email } : {}),
+    address: { '@type': 'PostalAddress', addressLocality: 'Trnava', addressCountry: 'SK' },
+    knowsAbout: ['stužkové fotografie', 'svadobná fotografia', 'festivalová fotografia', 'eventová fotografia'],
+    sameAs: hrefs.filter((h) => /^https:/i.test(h)),
+  };
+}
+const website = (content) => ({ '@type': 'WebSite', '@id': `${SITE_URL}#website`, url: SITE_URL, name: content.menu.logo, inLanguage: 'sk', publisher: { '@id': `${SITE_URL}#jaro` } });
+
+function homeLd(content) {
+  return jsonLd([website(content), owner(content), {
+    '@type': 'ProfilePage', '@id': `${SITE_URL}#stranka`, url: SITE_URL, name: content.meta.title, inLanguage: 'sk',
+    isPartOf: { '@id': `${SITE_URL}#website` }, mainEntity: { '@id': `${SITE_URL}#jaro` },
+  }]);
+}
+function categoryLd(content, cat, seo) {
+  const url = `${SITE_URL}${cat.id}/`, by = { '@id': `${SITE_URL}#jaro` };
+  return jsonLd([website(content), owner(content), {
+    '@type': 'CollectionPage', '@id': url, url, name: seo.title, description: seo.description, inLanguage: 'sk',
+    isPartOf: { '@id': `${SITE_URL}#website` }, about: by,
+    mainEntity: {
+      '@type': 'ImageGallery', name: seo.heading, creator: by,
+      image: cat.photos.map((p) => ({
+        '@type': 'ImageObject', contentUrl: absPhoto(p, largest(p)), thumbnailUrl: absPhoto(p, p.widths[0]), name: p.title, description: p.alt,
+        width: p.w, height: p.h, creator: { '@type': 'Person', name: 'Jaromír Marek' }, creditText: 'Jaromír Marek (Jarofotos)',
+        copyrightNotice: '© Jaromír Marek', acquireLicensePage: `${SITE_URL}#kontakt`,
+      })),
+    },
+  }, {
+    '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: content.menu.logo, item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: cat.name, item: url },
+    ],
+  }]);
+}
+
+/** sitemap.xml with every public page and its photos. `content.updated` (set by the admin on publish) is the real change date. */
+export function renderSitemap(content) {
+  const mod = /^\d{4}-\d\d-\d\d$/.test(content.updated || '') ? `\n    <lastmod>${content.updated}</lastmod>` : '';
+  const page = (loc, photos) => `  <url>\n    <loc>${loc}</loc>${mod}\n${photos.map((p) => `    <image:image><image:loc>${esc(absPhoto(p, largest(p)))}</image:loc></image:image>\n`).join('')}  </url>\n`;
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+    page(SITE_URL, [content.about.portrait]) + content.categories.filter((c) => c.photos.length).map((c) => page(`${SITE_URL}${c.id}/`, c.photos)).join('') + '</urlset>\n';
+}
+
+/** Search texts of a category page; anything the content does not set falls back to the category's name. */
+export function categorySeo(content, cat) {
+  const s = cat.seo || {};
+  const heading = (s.heading || '').trim() || cat.name;
+  return {
+    heading, title: (s.title || '').trim() || `${cat.name} | ${content.menu.logo}`,
+    description: (s.description || '').trim() || `${cat.name}: fotografie, ktoré nafotil Jaromír Marek (Jarofotos), fotograf z Trnavy.`,
+    intro: (s.intro || '').trim(),
+  };
 }
 
 // ---------- template engine ----------
@@ -129,6 +204,13 @@ function run(nodes, stack) {
 export const renderTemplate = (tpl, ctx) => run(parse(tpl), [ctx]);
 
 // ---------- pages ----------
+const contactOf = (content) => ({
+  intro: content.contact.intro, heading: content.contact.heading,
+  items: content.contact.items.map((it) => {
+    const href = safeHref(it.href);
+    return { label: it.label, text: it.text, href, attrs: /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : '' };
+  }),
+});
 const REVIEW_PHOTO = /^assets\/img\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp)$/; // a review's round photo: a file already in the repo
 const avatar = (r, R) => (r.photo && REVIEW_PHOTO.test(r.photo)
   ? `<img src="${esc(R + r.photo)}" alt="" width="512" height="512" loading="lazy" decoding="async">`
@@ -152,16 +234,26 @@ export function renderHome(tpl, content, opts = {}) {
   const o = { R: opts.R ?? '../', url: opts.url };
   const ctx = baseContext(content, o);
   const a = content.about;
-  ctx.about = { ...a, portraitHtml: imgTag(a.portrait, o, { sizes: '(min-width: 1160px) 476px, (min-width: 861px) 42vw, (min-width: 521px) 380px, calc(100vw - 32px)', loading: 'eager', prio: 'high' }) };
+  ctx.about = { ...a, kickers: (a.kicker || '').trim() ? [{ kicker: a.kicker }] : [], portraitHtml: imgTag(a.portrait, o, { sizes: '(min-width: 1160px) 476px, (min-width: 861px) 42vw, (min-width: 521px) 380px, calc(100vw - 32px)', loading: 'eager', prio: 'high' }) };
   ctx.client = content.client;
   ctx.reviews = { heading: content.reviews.heading, items: content.reviews.items.map((r) => ({ ...r, avatar: avatar(r, o.R) })) };
-  ctx.contact = {
-    intro: content.contact.intro, heading: content.contact.heading,
-    items: content.contact.items.map((it) => {
-      const href = safeHref(it.href);
-      return { label: it.label, text: it.text, href, attrs: /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : '' };
-    }),
-  };
+  ctx.contact = contactOf(content);
+  ctx.jsonLd = homeLd(content);
+  return renderTemplate(tpl, ctx);
+}
+
+/** A category's own page: 5-album/<id>/index.html, served at https://jarofotos.sk/<id>/. */
+export function renderKategoria(tpl, content, cat, opts = {}) {
+  const o = { R: opts.R ?? '../../', url: opts.url };
+  const ctx = baseContext(content, o);
+  const seo = categorySeo(content, cat);
+  ctx.cat = { id: cat.id, name: cat.name, count: cat.photos.length, url: `${SITE_URL}${cat.id}/`, grid: gridHtml(cat, o) };
+  ctx.seo = seo;
+  ctx.intros = seo.intro ? [{ text: seo.intro }] : [];
+  ctx.nav = content.categories.map((c) => ({ id: c.id, name: c.name, current: c.id === cat.id ? ' aria-current="page"' : '' }));
+  ctx.catReviews = content.reviews.items.filter((r) => r.category === cat.id).map((r) => ({ ...r, avatar: avatar(r, o.R) }));
+  ctx.contact = contactOf(content);
+  ctx.jsonLd = categoryLd(content, cat, seo);
   return renderTemplate(tpl, ctx);
 }
 
@@ -195,5 +287,10 @@ export function renderAll(templates, content, opts = {}) {
     '5-album/index.html': renderHome(templates.home, content, opts),
     '5-album/galeria/index.html': renderGaleria(templates.galeria, content, opts),
     '5-album/galeria/config.js': renderConfig(content),
+    // an admin tab opened before the category pages existed has no template for them: it leaves them as they are
+    ...(templates.kategoria ? {
+      ...Object.fromEntries(content.categories.filter((c) => c.photos.length).map((c) => [`5-album/${c.id}/index.html`, renderKategoria(templates.kategoria, content, c, opts)])),
+      '5-album/sitemap.xml': renderSitemap(content),
+    } : {}),
   };
 }

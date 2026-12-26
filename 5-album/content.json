@@ -1,5 +1,6 @@
 {
  "version": 1,
+ "updated": "2026-12-26",
  "meta": {
   "title": "Jarofotos | Fotograf Trnava: stužkové, svadby, festivaly",
   "description": "Jaromír Marek (Jarofotos), fotograf z Trnavy. Fotím stužkové, svadby, festivaly a eventy. Pozrite si portfólio, galériu pre klientov a kontakt."
@@ -12,6 +13,7 @@
   "contact": "Kontakt"
  },
  "about": {
+  "kicker": "Jaromír Marek, fotograf z Trnavy",
   "heading": "Volám sa Jaro.",
   "text": "Som z Trnavy a fotím eventy. Fotiť som začal, keď som mal 15 rokov a odvtedy je to neodmysliteľná súčasť môjho života. Venujem sa predovšetkým foteniu stužkových, svadieb, festivalov, firemných eventov a ostatných spoločenských udalostí. Ak chcete, aby aj vaše fotky naozaj vynikli, neváhajte ma kontaktovať. Teším sa na spoluprácu s vami!",
   "portfolioButton": "Portfólio",
@@ -23,11 +25,12 @@
    "h": 2400,
    "widths": [
     480,
+    720,
     960,
     1600
    ],
    "color": "#353737",
-   "ext": "jpg"
+   "ext": "webp"
   }
  },
  "client": {
@@ -513,7 +516,13 @@
      "color": "#181818",
      "file": "stuzkove-DSC6352"
     }
-   ]
+   ],
+   "seo": {
+    "heading": "Fotograf na stužkovú z Trnavy",
+    "title": "Fotograf na stužkovú, Trnava | Jarofotos",
+    "description": "Stužkové, ktoré nafotil Jaromír Marek, fotograf z Trnavy: pripínanie stužiek, prípitok, tanec aj spoločné fotky. Pozrite si galériu a ozvite sa mi.",
+    "intro": "Volám sa Jaro, som fotograf z Trnavy a stužkové patria k tomu, čomu sa venujem predovšetkým. V galérii nájdete pripínanie stužiek, príhovory, prípitok, tanec, tortu aj spoločné fotky.\n\nFotky si potom pozriete a stiahnete vo vlastnej galérii, ktorá sa otvorí kódom."
+   }
   },
   {
    "id": "svadby",
@@ -954,7 +963,13 @@
      "color": "#f8f8e8",
      "file": "svadby-9740"
     }
-   ]
+   ],
+   "seo": {
+    "heading": "Svadobný fotograf z Trnavy",
+    "title": "Svadobný fotograf Trnava | Jaromír Marek, Jarofotos",
+    "description": "Svadobné fotografie od Jaromíra Mareka, fotografa z Trnavy: obrad, portréty mladomanželov, prvý tanec, krájanie torty a hostia. Pozrite si galériu.",
+    "intro": "Volám sa Jaro a som fotograf z Trnavy. V galérii nájdete svadobný obrad, portréty mladomanželov, detaily kytice, prípitok, prvý tanec, krájanie torty aj spoločné fotky s hosťami.\n\nFotky si potom pozriete a stiahnete vo vlastnej galérii, ktorá sa otvorí kódom."
+   }
   },
   {
    "id": "festivaly",
@@ -1200,7 +1215,13 @@
      "color": "#282828",
      "file": "festivaly-DSC5085"
     }
-   ]
+   ],
+   "seo": {
+    "heading": "Fotograf na festivaly a eventy",
+    "title": "Fotograf na festivaly a eventy, Trnava | Jarofotos",
+    "description": "Festivalové a eventové fotografie od Jaromíra Mareka z Trnavy: kapely na pódiu, publikum pod reflektormi aj folklór. Pozrite si galériu.",
+    "intro": "Volám sa Jaro, som z Trnavy a fotím festivaly, firemné eventy a ostatné spoločenské udalosti. V galérii sú hudobníci na pódiu, publikum pod reflektormi aj folklórny tanec, napríklad z Festivalu Lumen."
+   }
   },
   {
    "id": "hobby",
@@ -1491,7 +1512,13 @@
      "color": "#181818",
      "file": "hobby-polnoc1381"
     }
-   ]
+   ],
+   "seo": {
+    "heading": "Krajina, mestá a portréty",
+    "title": "Krajina, mestá a portréty | Fotograf Jaromír Marek",
+    "description": "Voľná tvorba fotografa Jaromíra Mareka z Trnavy: Súľovské skaly, Kalvária v Banskej Štiavnici, Praha, Bratislava a portréty.",
+    "intro": "Okrem udalostí fotím aj krajinu, mestá a portréty. V galérii sú Súľovské skaly, Kalvária v Banskej Štiavnici, Praha aj Bratislava."
+   }
   }
  ],
  "reviews": {
@@ -1500,19 +1527,21 @@
    {
     "name": "Monika & Ondrej",
     "role": "",
-    "photo": "assets/img/review-monika.jpg",
-    "quote": "Ďakujeme Jarinovi za fotenie svadby, všetko prebehlo podľa dohody. Fotky sú kvalitné a pekne zachytávajú momenty celej udalosti. Dostali sme ich do týždňa. Odporúčam💪"
+    "photo": "assets/img/review-monika-192.webp",
+    "quote": "Ďakujeme Jarinovi za fotenie svadby, všetko prebehlo podľa dohody. Fotky sú kvalitné a pekne zachytávajú momenty celej udalosti. Dostali sme ich do týždňa. Odporúčam💪",
+    "category": "svadby"
    },
    {
     "name": "Mirka",
     "role": "Oktáva A Gymnázium Sereď",
-    "photo": "assets/img/review-mirka.jpg",
-    "quote": "Fotky z našej stužkovej majú vysokú kvalitu: sú ostré, farebne vyvážené. Sú zachytené výnimočné a krásne momenty, ktoré by sme si sami ani nevšimli. Veľmi oceňujem aj to, ako sa Jaro vedel prispôsobiť situácii aj našim požiadavkám, vždy ostal pokojný a ústretový. Bez váhania ho odporúčam každému, kto hľadá fotografa, na ktorého sa môže spoľahnúť."
+    "photo": "assets/img/review-mirka-192.webp",
+    "quote": "Fotky z našej stužkovej majú vysokú kvalitu: sú ostré, farebne vyvážené. Sú zachytené výnimočné a krásne momenty, ktoré by sme si sami ani nevšimli. Veľmi oceňujem aj to, ako sa Jaro vedel prispôsobiť situácii aj našim požiadavkám, vždy ostal pokojný a ústretový. Bez váhania ho odporúčam každému, kto hľadá fotografa, na ktorého sa môže spoľahnúť.",
+    "category": "stuzkove"
    },
    {
     "name": "Dávid Durdjak",
     "role": "filmový režisér",
-    "photo": "assets/img/review-david-2.jpg",
+    "photo": "assets/img/review-david-2-192.webp",
     "quote": "S Jarom som robil a aj robím na niekoľkých projektoch od fotenia filmových premietaní, po vizuálne kampane či portréty tímu našich projektov. Teším sa z našej dlhodobej kreatívnej spolupráce, ktorá je ešte len na začiatku."
    }
   ]

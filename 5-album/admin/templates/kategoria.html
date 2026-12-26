@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{seo.title}}</title>
+<meta name="description" content="{{seo.description}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{cat.url}}">
+<meta name="author" content="Jaromír Marek">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jarofotos">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:url" content="{{cat.url}}">
+<meta property="og:title" content="{{seo.title}}">
+<meta property="og:description" content="{{seo.description}}">
+<meta property="og:image" content="https://jarofotos.sk/og-{{cat.id}}.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon-photo-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="../favicon-photo-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon-photo-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="../favicon-photo-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="../favicon-photo-144.png" type="image/png" sizes="144x144">
+<link rel="apple-touch-icon" href="../apple-touch-icon-photo.png">
+<link rel="preload" href="{{R}}assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{R}}assets/fonts/schibsted-grotesk-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{R}}assets/css/base.css">
+<link rel="stylesheet" href="../style.css?v=20261226">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{{{jsonLd}}}
+</script>
+</head>
+<body>
+<a class="skip" href="#kat-grid">Preskočiť na fotografie</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="../">{{menu.logo}}</a>
+    <nav class="menu" id="menu" aria-label="Hlavné menu">
+      <a href="../#o-mne">{{menu.about}}</a><a href="../#klient">{{menu.client}}</a>{{#nav}}<a href="../{{id}}/"{{{current}}}>{{name}}</a>{{/nav}}{{#hasReviews}}<a href="../#recenzie">{{menu.reviews}}</a>{{/hasReviews}}<a href="#kontakt">{{menu.contact}}</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="kat" aria-labelledby="kat-title"><div class="wrap">
+  <a class="back" href="../#{{cat.id}}">{{labels.back}}</a>
+  <h1 id="kat-title">{{seo.heading}}</h1>
+{{#intros}}
+  <div class="kat__intro">
+    {{{paras text}}}
+  </div>
+{{/intros}}
+  <p class="n">{{labels.count}} {{cat.count}}</p>
+  <div class="masonry masonry--flat" id="kat-grid">
+    {{{cat.grid}}}
+  </div>
+  <script src="{{R}}assets/js/lightbox.js"></script>
+  <script src="../kategoria.js?v=20261226"></script>
+</div></section>
+
+{{#catReviews}}
+<section class="reviews" aria-label="Recenzia"><div class="wrap">
+  <article class="review review--one">
+    <div class="review__head">
+      <div class="review__avatar" aria-hidden="true">{{{avatar}}}</div>
+      <div class="review__id">
+        <p class="review__name">{{name}}</p>
+        <p class="review__role">{{role}}</p>
+      </div>
+    </div>
+    <blockquote class="review__quote">„{{quote}}“</blockquote>
+  </article>
+</div></section>
+{{/catReviews}}
+
+<section class="contact" id="kontakt" aria-labelledby="h-contact"><div class="wrap c-grid">
+  <p class="c-intro">{{contact.intro}}</p>
+  <div>
+    <h2 id="h-contact">{{contact.heading}}</h2>
+    <ul class="c-list">
+{{#contact.items}}
+      <li><small>{{label}}</small><a href="{{href}}"{{{attrs}}}>{{text}}</a></li>
+{{/contact.items}}
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<div class="wrap"><footer class="foot"><span>{{footer.left}}</span><span>{{footer.right}}</span></footer></div>
+</body>
+</html>

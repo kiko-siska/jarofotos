@@ -772,7 +772,8 @@ function previewHtml() {
   const html = renderHome(S.loaded.templates.home, c, { url, R: SITE_ROOT });
   const dir = `${SITE_ROOT}5-album/`;
   return html.replace(/href="(style\.css[^"]*)"/, `href="${dir}$1"`).replace('src="galeria/config.js"', `src="${dir}galeria/config.js"`)
-    .replace(/src="(main\.js[^"]*)"/, `src="${dir}$1"`).replace('action="galeria/"', `action="${dir}galeria/"`);
+    .replace(/src="(main\.js[^"]*)"/, `src="${dir}$1"`).replace('action="galeria/"', `action="${dir}galeria/"`)
+    .replace(/<script async src="https:[^>]*><\/script>\n?/, ''); // no visit counting from a preview
 }
 
 function openPreview() {
